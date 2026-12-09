@@ -1,1 +1,2 @@
-inputs/** filter=git-crypt diff=git-crypt
+src/main/resources/** filter=git-crypt diff=git-crypt
+src/test/resources/** filter=git-crypt diff=git-crypt
