@@ -1,10 +1,20 @@
 package com.xavierclavel.answers
 
 import com.xavierclavel.answers.Day2_1.PATTERN
+import com.xavierclavel.answers.Day2_1.getDistance
 import com.xavierclavel.utils.getResourceAsText
 
 object Day2_1 {
     const val PATTERN = "roygbvroygbv"
+
+    fun getDistance(from: Char, to: Char): Int {
+        val indexFrom = PATTERN.indexOf(from)
+        val indexTo = PATTERN.mapIndexed { index, c -> c to index }
+            .filter { it.first == to && it.second > indexFrom }
+            .minBy { it.second }
+            .second
+        return indexTo - indexFrom
+    }
 }
 
 fun main() {
@@ -19,11 +29,3 @@ fun main() {
     println(result)
 }
 
-fun getDistance(from: Char, to: Char): Int {
-    val indexFrom = PATTERN.indexOf(from)
-    val indexTo = PATTERN.mapIndexed { index, c -> c to index }
-        .filter { it.first == to && it.second > indexFrom }
-        .minBy { it.second }
-        .second
-    return indexTo - indexFrom
-}
