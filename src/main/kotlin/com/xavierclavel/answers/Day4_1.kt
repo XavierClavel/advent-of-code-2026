@@ -9,9 +9,12 @@ object Day4_1 {
         if (minPatternSize == 0) return 1
         val maxPatternSize = input.length
         if (minPatternSize == maxPatternSize) return minPatternSize
-        for (patternSize in minPatternSize..< maxPatternSize) {
-            val words = input.chunked(patternSize)
-            for (i in 0..minPatternSize) {}
+        patternSize@ for (patternSize in minPatternSize..< maxPatternSize) {
+            val words = input.chunked(patternSize) { it.padEnd(patternSize, '?') }
+            wordsCheck@ for (i in 0..<patternSize) {
+                if (words.map { it[i] }.distinct().count { it != '?' } > 1) continue@patternSize
+            }
+            return patternSize
         }
         return maxPatternSize
     }
